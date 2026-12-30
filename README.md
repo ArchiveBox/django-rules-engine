@@ -1,11 +1,22 @@
 # django-rule-query
 
-Turn nested rules into a Django `Q` object. Choose the fields a rule can use, including specific paths through related models.
+[![Tests](https://github.com/ArchiveBox/django-rule-query/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ArchiveBox/django-rule-query/actions/workflows/tests.yml)
+![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
+
+🔎 Turn nested rules into a Django `Q` object. Choose the fields a rule can use, including specific paths through related models.
 
 ![Django shell finding all four permissions for the user model](docs/images/permissions.png)
 
 ```sh
 uv add git+https://github.com/ArchiveBox/django-rule-query.git
+```
+
+```mermaid
+flowchart LR
+    A["User model"] --> C{"AND"}
+    B["View or change"] --> C
+    C --> D["Django Q object"] --> E["Matching permissions"]
 ```
 
 For example, filter permissions by the model they apply to and the actions they allow.
