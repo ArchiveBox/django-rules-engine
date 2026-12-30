@@ -1,0 +1,49 @@
+tests/test_rule_query.py
+  s_4d5480e7cb9b7a::t_7ae27c51ce9991 6,92-107
+tests/test_widgets.py
+  s_4d5480e7cb9b7a::t_a5ff4bf616ecdc 1-47
+README.md
+  s_4d5480e7cb9b7a::t_448c8687799176 40
+  s_4d5480e7cb9b7a::t_7ae27c51ce9991 7-9,19,28-39,41-59,62-76,100
+django_rule_query/static/django_rule_query/rules.js
+  s_4d5480e7cb9b7a::t_be12327dba5dd0 1-261,270,272
+  s_4d5480e7cb9b7a::t_3b2f558b0ffbe1 262-269,271,273
+django_rule_query/__init__.py
+  s_4d5480e7cb9b7a::t_e32d18043768ae 34-38,41,43,48,51-60,67
+.github/workflows/tests.yml
+  s_4d5480e7cb9b7a::t_7183a645033698 39-40,42-43
+bin/screenshots.sh
+  s_4d5480e7cb9b7a::t_e65bad106f721b 14
+django_rule_query/static/django_rule_query/rules.css
+  s_4d5480e7cb9b7a::t_97ed388226d397 1-42
+django_rule_query/widgets.py
+  s_4d5480e7cb9b7a::t_05528a571f56d4 1-32
+pyproject.toml
+  s_4d5480e7cb9b7a::t_cfe24bd9d51fc3 17-23
+tests/projects/models.py
+  s_4d5480e7cb9b7a::t_87c7da5acce95a 11-25
+tests/projects/templates/projects.html
+  s_4d5480e7cb9b7a::t_b0a971fff4b52e 1-36
+tests/settings.py
+  s_4d5480e7cb9b7a::t_60139129706ca1 5-8
+tests/urls.py
+  s_4d5480e7cb9b7a::t_a8afe71b048439 1-28
+uv.lock
+  s_4d5480e7cb9b7a::t_086cf0e6075968 72,84,91-167,186-204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1c42129a3375a83c4c7a197a4a4c88f12fbf243",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
