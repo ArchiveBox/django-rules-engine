@@ -1,0 +1,38 @@
+README.md
+  s_4d5480e7cb9b7a::t_b7875c703ae755 2-31
+  s_4d5480e7cb9b7a::t_cf43c5a67a39b9 1
+django_rule_query/__init__.py
+  s_4d5480e7cb9b7a::t_b84359d0d39c8b 1-197
+tests/test_rule_query.py
+  s_4d5480e7cb9b7a::t_60ae0ffeae8955 1-91
+.github/workflows/tests.yml
+  s_4d5480e7cb9b7a::t_57b060b2d8651a 1-60
+.gitignore
+  s_4d5480e7cb9b7a::t_b649dffb844ec1 1-7
+LICENSE
+  s_4d5480e7cb9b7a::t_9491de66a68b6a 1-21
+bin/screenshots.sh
+  s_4d5480e7cb9b7a::t_dcb08dd243400f 1-61
+pyproject.toml
+  s_4d5480e7cb9b7a::t_afed41d5d4252e 1-31
+tests/settings.py
+  s_4d5480e7cb9b7a::t_7d6250e613a662 1-8
+uv.lock
+  s_4d5480e7cb9b7a::t_109b839678a0d7 1-283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8dfc00d49857c3892f9600ee2b213488963ee946",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
