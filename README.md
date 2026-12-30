@@ -4,11 +4,11 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🔎 An administrator reviewing access to user accounts wants to see which permissions let someone view or edit a user. Django stores each permission as a database record. A new project starts with four actions for users.
+🔎 A team reviewing its software dependencies needs a list of Python projects with an MIT or Apache 2.0 license. First, they narrow the list by programming language. That leaves Django, FastAPI, Flask and Requests.
 
-![Django shell finding all four permissions for the user model](docs/images/permissions.png)
+![The Django shell filters projects by programming language](docs/images/python.png)
 
-For a fixed report, write the conditions directly in Django’s `filter()`. If administrators can build and save their own reports, the conditions change at runtime. `RuleQuery` reads those saved rules as Python dictionaries, checks them against the fields you choose and builds a Django `Q` object, a condition you can pass to `filter()`.
+For a fixed report, write the conditions directly in Django’s `filter()`. When your users build and save their own reports, the conditions change from one report to the next. `RuleQuery` reads those rules as Python dictionaries, checks them against the fields you choose and builds a Django `Q` object, a condition you can pass to `filter()`.
 
 ```sh
 uv add git+https://github.com/ArchiveBox/django-rule-query.git
@@ -16,33 +16,35 @@ uv add git+https://github.com/ArchiveBox/django-rule-query.git
 
 ```mermaid
 flowchart LR
-    A["User model"] --> C{"AND"}
-    B["View or change"] --> C
-    C --> D["Django Q object"] --> E["Matching permissions"]
+    A["Python"] --> C{"AND"}
+    B["MIT or Apache 2.0"] --> C
+    C --> D["Django Q object"] --> E["Matching projects"]
 ```
 
-Run `uv run python manage.py shell` in a Django project with its built-in permission tables set up. Each rule names a field, a comparison (`lookup`) and a value. Here `content_type__model` follows a link from a permission to the type of record it applies to. The permission’s `codename` identifies the action, such as `change_user`.
+A Django model is a Python class that describes the records in a database table. Here the [Project model](tests/projects/models.py) stores a name, language and license. The report lets people filter by the last two fields. Each rule names a field, a comparison (`lookup`) and a value.
 
 ```python
-from django.contrib.auth.models import Permission
+from projects.models import Project
 from django_rule_query import RuleQuery
 
-rules = RuleQuery(Permission, fields=["codename", "content_type__model"])
-users = {"field": "content_type__model", "lookup": "exact", "value": "user"}
-edit = {"field": "codename", "lookup": "istartswith", "value": "change_"}
-view = {"field": "codename", "lookup": "istartswith", "value": "view_"}
-actions = {"op": "OR", "rules": [view, edit]}
+rules = RuleQuery(Project, fields=["language", "license"])
+python = {"field": "language", "lookup": "exact", "value": "Python"}
+mit = {"field": "license", "lookup": "exact", "value": "MIT"}
+apache = {"field": "license", "lookup": "exact", "value": "Apache-2.0"}
+licenses = {"op": "OR", "rules": [mit, apache]}
 
-query = rules.compile({"op": "AND", "rules": [users, actions]})
-permissions = Permission.objects.filter(query)
-list(permissions.values_list("name", flat=True))
+query = rules.compile({"op": "AND", "rules": [python, licenses]})
+projects = Project.objects.filter(query)
+list(projects.values_list("name", flat=True))
 ```
 
-![Nested AND and OR rules selecting only the change and view permissions](docs/images/actions.png)
+Grouping the licenses with `OR` lets either license match. The outer `AND` keeps the language requirement in place, so Express, a JavaScript project with an MIT license, stays out of the report.
 
-To review the permissions left over, wrap the actions in `NOT` and keep the user condition. That leaves the permissions to add and delete accounts.
+![FastAPI and Requests match the language and license rules](docs/images/licenses.png)
 
-![Negating view and change leaves Can add user and Can delete user](docs/images/remaining.png)
+Wrap the license group in `NOT` to see which Python projects still need review. Django and Flask both use the BSD 3-Clause license.
+
+![The remaining Python projects and their license identifiers](docs/images/remaining.png)
 
 Use `rules.schema()` to list each field’s label, type, choices, units and supported comparisons. Invalid rules raise Django’s `ValidationError`. Apply the condition to records the current user may see.
 
