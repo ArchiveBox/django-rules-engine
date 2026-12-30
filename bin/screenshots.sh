@@ -56,6 +56,13 @@ send 'permissions = Permission.objects.filter(query)'
 send 'list(permissions.values_list("name", flat=True))'
 wait_for "['Can change user', 'Can view user']"
 import -window "$window" "$out/actions.png"
+xdotool key ctrl+l
+send 'remaining = {"op": "NOT", "rules": [actions]}'
+send 'query = rules.compile({"op": "AND", "rules": [users, remaining]})'
+send 'permissions = Permission.objects.filter(query)'
+send 'list(permissions.values_list("name", flat=True))'
+wait_for "['Can add user', 'Can delete user']"
+import -window "$window" "$out/remaining.png"
 send 'exit()'
 send 'exit'
 wait "$term"
