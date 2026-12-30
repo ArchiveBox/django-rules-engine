@@ -3,7 +3,7 @@ from django.contrib.auth.models import Group, Permission, User
 from django.core.exceptions import ValidationError
 from django.db.models import Q
 
-from django_rule_query import RuleQuery
+from django_rule_query import RuleQuery, model_fields
 
 
 @pytest.mark.django_db
@@ -89,3 +89,19 @@ def test_rule_limits():
         repeated = {"op": "AND", "rules": [repeated, repeated]}
     with pytest.raises(ValidationError, match="100 rules"):
         rules.compile(repeated)
+
+
+def test_discover_related_fields():
+    fields = model_fields(
+        Group,
+        "__all__",
+        exclude={"name"},
+        related_apps={"auth"},
+        related_fields={"contenttypes.contenttype": ("model",)},
+        max_depth=1,
+    )
+    assert "name" not in fields and "permissions__name" not in fields
+    assert fields["permissions__codename"] == (Permission._meta.get_field("codename"), True)
+    assert "permissions__group" not in fields
+    assert "permissions__content_type__model" in fields
+    assert "permissions__content_type__app_label" not in fields

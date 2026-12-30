@@ -14,7 +14,13 @@ dependencies = [
 Source = "https://github.com/ArchiveBox/django-rule-query"
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-django", "ruff", "psycopg[binary]>=3.2"]
+dev = [
+    "pytest>=8",
+    "pytest-django",
+    "ruff",
+    "psycopg[binary]>=3.2",
+    "playwright>=1.66.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.11.11,<0.14.0"]

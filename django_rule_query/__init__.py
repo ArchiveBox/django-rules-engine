@@ -31,26 +31,40 @@ OPERATORS = {
 UNITS = {"B": 1, "KB": 1000, "MB": 1000**2, "GB": 1000**3, "TB": 1000**4, "KiB": 1024, "MiB": 1024**2, "GiB": 1024**3}
 
 
-def model_fields(model, names):
+def model_fields(model, names, *, exclude=(), related_apps=(), related_fields=None, max_depth=0):
+    """Collect explicit paths or discover public fields in selected apps with __all__."""
+    root = model
+    discover = names == "__all__"
+
     fields = {}
 
-    def visit(model, prefix="", multi=False):
+    def visit(model, prefix="", multi=False, ancestors=()):
         for field in model._meta.get_fields():
-            if field.hidden or field.name.startswith("_"):
+            if field.hidden or field.name.startswith("_") or field.name in exclude:
                 continue
             path = prefix + field.name
             if field.is_relation:
                 related = field.related_model
-                if not related:
+                if not related or (discover and (related in ancestors or related is root)):
                     continue
                 many = multi or field.one_to_many or field.many_to_many
+                if discover:
+                    fields[path] = (related._meta.pk, many)
+                    if len(ancestors) < max_depth and related._meta.app_label in related_apps:
+                        visit(related, path + "__", many, (*ancestors, model))
+                    elif related_fields:
+                        # Expose only the named attributes on sensitive related
+                        # models such as user accounts, even at the depth limit.
+                        for name in related_fields.get(related._meta.label_lower, ()):
+                            fields[path + "__" + name] = (related._meta.get_field(name), many)
+                    continue
                 # Allowing a related field must not also expose its siblings or
                 # the related primary key. Only follow explicitly named paths.
                 if path in names:
                     fields[path] = (related._meta.pk, many)
                 if any(name.startswith(path + "__") for name in names):
                     visit(related, path + "__", many)
-            elif path in names and not isinstance(field, models.BinaryField):
+            elif (discover or path in names) and not isinstance(field, models.BinaryField):
                 fields[path] = (getattr(field, "output_field", field), multi)
 
     visit(model)

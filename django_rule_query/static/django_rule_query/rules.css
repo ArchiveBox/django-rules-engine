@@ -1,0 +1,42 @@
+/* Size controls against the actual panel, including inside split views. */
+.rule-query{container-type:inline-size}
+.rule-query input,.rule-query select{box-sizing:border-box;min-width:0;width:100%;border:1px solid var(--border-color,#d0d5dd);border-radius:4px;background:var(--body-bg,Canvas);color:var(--body-fg,CanvasText)}
+:where(.rule-query) .rule-group{border-left:2px dotted var(--border-color,#d0d5dd);padding:0 0 0 10px;margin:8px 0}
+:where(.rule-query) .rule-group .rule-group{margin-left:8px}
+:where(.rule-query) .rule-group-toolbar{display:flex;align-items:center;gap:6px;margin-top:8px}
+:where(.rule-query) .rule-group-toolbar button,:where(.rule-query) .rule-remove{border:0;border-radius:4px;background:var(--darkened-bg,#f7f8fa);color:var(--body-quiet-color,#667085);padding:7px 8px;cursor:pointer;white-space:nowrap}
+:where(.rule-query) .rule-group-toolbar button:hover,:where(.rule-query) .rule-remove:hover{color:var(--rule-accent,#a51c50);background:color-mix(in srgb,var(--rule-accent,#a51c50) 8%,var(--body-bg,#fff))}
+:where(.rule-query) .rule-condition>.rule-actions{grid-column:5}
+:where(.rule-query) .rule-condition{display:grid;grid-template-columns:minmax(100px,1.2fr) 74px minmax(100px,1fr) minmax(100px,1fr) 52px;align-items:center;gap:6px;margin:6px 0}
+:where(.rule-query) .rule-remove{font-size:18px;line-height:20px;padding:4px;min-width:24px}
+:where(.rule-query) .rule-quantity{display:flex;min-width:0;gap:4px}
+:is(#rule-query,.rule-query) .rule-quantity select{width:68px;flex-shrink:0}
+:is(#rule-query,.rule-query) .rule-condition input,:is(#rule-query,.rule-query) .rule-condition select{font-size:12px;height:34px}
+@container(max-width:475px){
+ :where(.rule-query) .rule-condition{grid-template-columns:74px minmax(0,1fr) 52px;gap:6px;padding:6px 0}
+ :where(.rule-query) .rule-condition>:first-child{grid-column:1/3;grid-row:1}:where(.rule-query) .rule-condition>.rule-actions{grid-column:3;grid-row:1}
+ :where(.rule-query) .rule-condition>.rule-polarity{grid-column:1;grid-row:2}:where(.rule-query) .rule-condition>select[aria-label="Comparison"]{grid-column:2/4;grid-row:2}
+ :where(.rule-query) .rule-condition>.rule-value{grid-column:1/4;grid-row:3}
+ :where(.rule-query) .rule-group{padding-left:6px}:where(.rule-query) .rule-group .rule-group{margin-left:4px}
+}
+
+:is(#rule-query,.rule-query) .rule-condition input,:is(#rule-query,.rule-query) .rule-condition select{line-height:20px;padding:6px 8px}
+@media(max-width:400px){
+ :is(#rule-query,.rule-query) .rule-quantity select{width:54px;padding-left:4px;padding-right:2px}
+ :is(#rule-query,.rule-query) .rule-quantity input{padding-left:4px;padding-right:4px}
+ :is(#rule-query,.rule-query) .rule-quantity input::-webkit-inner-spin-button{-webkit-appearance:none}
+}
+
+:where(.rule-query) .rule-join{display:flex;align-items:center;gap:8px;margin:4px 0}
+:where(.rule-query) .rule-join::after{content:"";flex:1;height:1px;background:var(--hairline-color,#e4e7ec)}
+:is(#rule-query,.rule-query) .rule-join select{width:72px;height:28px;margin:0;padding:3px 6px;font-size:11px;font-weight:600;line-height:20px}
+:where(.rule-query) .rule-group.is-negated{border-left-color:var(--rule-accent,#a51c50)}
+
+
+:where(.rule-query) .rule-actions{display:flex;justify-content:flex-end;gap:2px;align-items:center}
+:where(.rule-query) .rule-value{min-width:0}:where(.rule-query) .rule-value:empty{display:none}
+:where(.rule-query) .rule-relation-value{display:grid;gap:4px}:where(.rule-query) .rule-relation-value .tag-pills:empty{display:none}:where(.rule-query) .rule-relation-value .tag-pill{max-width:100%;overflow-wrap:anywhere}:where(.rule-query) .rule-legacy-value{font-size:12px;color:var(--body-quiet-color)}
+:where(.rule-query) .rule-group-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+:is(#rule-query,.rule-query) .rule-group-heading select{width:96px;height:28px;padding:3px 6px;font-size:11px;line-height:20px}
+:where(.rule-query) .rule-group-heading .rule-actions{margin-left:auto}
+:is(#rule-query,.rule-query) .is-negated>.rule-polarity,:is(#rule-query,.rule-query) .is-negated>.rule-group-heading>select{color:var(--rule-accent,#a51c50);font-weight:600}

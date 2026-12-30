@@ -11,22 +11,7 @@ cd library
 cp -r "$projects" .
 echo 'INSTALLED_APPS += ["projects"]' >> library/settings.py
 uv run python manage.py migrate --run-syncdb --no-input -v 0
-# GitHub's repository API supplies language and license.spdx_id. Keep the
-# values here so the shell demo works offline and CI needs no GitHub token.
-uv run python manage.py shell -v 0 <<'PYTHON'
-from projects.models import Project
-
-Project.objects.bulk_create(
-    Project(name=name, language=language, license=license)
-    for name, language, license in [
-        ("Django", "Python", "BSD-3-Clause"),  # django/django
-        ("Flask", "Python", "BSD-3-Clause"),  # pallets/flask
-        ("FastAPI", "Python", "MIT"),  # fastapi/fastapi
-        ("Requests", "Python", "Apache-2.0"),  # psf/requests
-        ("Express", "JavaScript", "MIT"),  # expressjs/express
-    ]
-)
-PYTHON
+uv run python manage.py shell -v 0 -c 'from projects.models import load_projects; load_projects()'
 cat > "$work/bashrc" <<'RC'
 PS1='\[\e[1;36m\]\W \[\e[1;32m\]$\[\e[0m\] '
 export PYTHON_BASIC_REPL=1

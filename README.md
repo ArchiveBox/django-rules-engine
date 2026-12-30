@@ -4,7 +4,9 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🔎 Turn saved filter rules into Django database queries. Use `RuleQuery` when people can combine conditions in a search form or save filters for later. You choose which fields they can search.
+🔎 Let people combine filters in a Django form and save them for later. Choose searchable fields on your model. The editor offers comparisons for each field type, and `RuleQuery` validates the rules before filtering records.
+
+![Nested filters for programming language and license](docs/images/rules.png)
 
 ![The Django shell filters projects by programming language](docs/images/python.png)
 
@@ -14,7 +16,7 @@
    uv add git+https://github.com/ArchiveBox/django-rule-query.git
    ```
 
-2. **`views.py` · [model fields](tests/projects/models.py)**
+2. **`forms.py` · [model fields](tests/projects/models.py)**
 
    ```python
    from projects.models import Project
@@ -23,9 +25,55 @@
    rules = RuleQuery(Project, fields=["language", "license"])
    ```
 
-3. **`views.py` · filter a queryset**
+3. **`settings.py` · visual editor**
 
    ```python
+   INSTALLED_APPS += ["django_rule_query"]
+   ```
+
+4. **`forms.py` · [form field](tests/urls.py)**
+
+   ```python
+   from django import forms
+   from django_rule_query.widgets import RuleQueryWidget
+
+
+   class SearchForm(forms.Form):
+       filters = forms.JSONField(widget=RuleQueryWidget(rules))
+
+       def clean_filters(self):
+           return rules.compile(self.cleaned_data["filters"])
+   ```
+
+5. **Template**
+
+   ```django
+   {{ form.media }}
+   <form method="get">
+       {{ form.filters.errors }}
+       {{ form.filters }}
+       <button>Filter</button>
+   </form>
+   ```
+
+6. **`views.py` · filter a queryset**
+
+   ```python
+   from .forms import SearchForm
+   from .models import Project
+
+   form = SearchForm(request.GET)
+   if form.is_valid():
+       matches = Project.objects.filter(form.cleaned_data["filters"])
+   ```
+
+<img src="docs/images/mobile.png" width="340" alt="Negated group of license filters on a phone">
+
+7. **`views.py` · apply saved rules directly**
+
+   ```python
+   from .forms import rules
+
    language = {"field": "language", "lookup": "exact", "value": "Python"}
    licenses = {"field": "license", "lookup": "in", "value": ["MIT", "Apache-2.0"]}
    condition = rules.compile({"op": "AND", "rules": [language, licenses]})
@@ -49,4 +97,4 @@ flowchart LR
 
 ![The remaining Python projects and their license identifiers](docs/images/remaining.png)
 
-[Django Q objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects) · [ArchiveBox smart folders](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/smart_folders.py) · django-filter ([PyPI](https://pypi.org/project/django-filter/), [GitHub](https://github.com/carltongibson/django-filter))
+[Django Q objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects) · django-filter ([PyPI](https://pypi.org/project/django-filter/), [GitHub](https://github.com/carltongibson/django-filter))

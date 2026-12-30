@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Open source projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ form.media }}
+  <style>
+    body { margin: 0; font: 15px system-ui, sans-serif; color: #192f2b; }
+    main { padding: 24px; max-width: 780px; }
+    h1 { margin: 0 0 16px; font-size: 22px; }
+    button { font: inherit; cursor: pointer; }
+    .rule-query > button { border: 0; padding: 6px 8px; color: #405868; border-radius: 4px; font-size: 13px; }
+    button[type=submit] { margin: 14px 0; padding: 8px 14px; border: 0; background: #146646; color: white; border-radius: 6px; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th, td { padding: 9px 4px; border-bottom: 1px solid #d9dfdf; }
+    @media (max-width: 480px) { main { padding: 14px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Open source projects</h1>
+  <form>
+    {{ form.filters }}{{ form.filters.errors }}
+    <button type="submit">Filter projects</button>
+  </form>
+  <table>
+    <thead><tr><th>Project</th><th>Language</th><th>License</th></tr></thead>
+    <tbody>
+    {% for project in matches %}
+      <tr><td>{{ project.name }}</td><td>{{ project.language }}</td><td>{{ project.license }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
