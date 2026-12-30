@@ -146,7 +146,7 @@ class RuleQuery:
     def schema(self):
         return [field_spec(self.model, name, field) for name, (field, _) in self.fields.items()]
 
-    def compile(self, rules):
+    def compile(self, rules, **context):
         count = 0
 
         def build(node, depth=0):
@@ -154,34 +154,37 @@ class RuleQuery:
             count += 1
             if count > 100 or depth > 8 or not isinstance(node, dict):
                 raise ValidationError("Use at most 100 rules and 8 nested groups.")
-            if "op" in node:
-                op, children = node.get("op"), node.get("rules")
-                if (
-                    op not in ("AND", "OR", "NOT")
-                    or not isinstance(children, list)
-                    or not 1 <= len(children) <= 2
-                    or (op == "NOT" and len(children) != 1)
-                ):
-                    raise ValidationError("AND/OR groups take one or two members; NOT takes one group or condition.")
-                parts = [build(child, depth + 1) for child in children]
-                result = parts[0]
-                for part in parts[1:]:
-                    result = result & part if op == "AND" else result | part
-                if op == "NOT":
-                    # SQLite can seek IS NULL, but NOT (column IS NOT NULL)
-                    # scans the index. Keep simple null predicates sargable.
-                    if len(result.children) == 1 and isinstance(result.children[0], tuple) and result.children[0][0].endswith("__isnull"):
-                        name, value = result.children[0]
-                        return Q(**{name: not value})
-                    return ~result
-                return result
-            name, lookup, value = node.get("field"), node.get("lookup"), node.get("value")
-            spec = self.specs.get(name) if isinstance(name, str) else None
-            if not spec or not isinstance(lookup, str) or lookup not in spec["operators"]:
-                raise ValidationError("Choose a supported model field and comparison.")
-            return self.compile_field(name, lookup, value)
+            return self.compile_node(node, build, depth, **context)
 
         return build(rules)
+
+    def compile_node(self, node, build, depth, **context):
+        if "op" in node:
+            op, children = node.get("op"), node.get("rules")
+            if (
+                op not in ("AND", "OR", "NOT")
+                or not isinstance(children, list)
+                or not 1 <= len(children) <= 2
+                or (op == "NOT" and len(children) != 1)
+            ):
+                raise ValidationError("AND/OR groups take one or two members; NOT takes one group or condition.")
+            parts = [build(child, depth + 1) for child in children]
+            result = parts[0]
+            for part in parts[1:]:
+                result = result & part if op == "AND" else result | part
+            if op == "NOT":
+                # SQLite can seek IS NULL, but NOT (column IS NOT NULL)
+                # scans the index. Keep simple null predicates sargable.
+                if len(result.children) == 1 and isinstance(result.children[0], tuple) and result.children[0][0].endswith("__isnull"):
+                    name, value = result.children[0]
+                    return Q(**{name: not value})
+                return ~result
+            return result
+        name, lookup, value = node.get("field"), node.get("lookup"), node.get("value")
+        spec = self.specs.get(name) if isinstance(name, str) else None
+        if not spec or not isinstance(lookup, str) or lookup not in spec["operators"]:
+            raise ValidationError("Choose a supported model field and comparison.")
+        return self.compile_field(name, lookup, value, **context)
 
     def compile_field(self, name, lookup, value):
         negative = lookup in NEGATIVE_LOOKUPS
