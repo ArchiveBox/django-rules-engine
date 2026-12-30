@@ -1,4 +1,13 @@
-"""Model-derived, parameterized Django queryset predicates."""
+"""### `window.RuleQuery`
+
+For a custom editor, load [rules.js](django_rule_query/static/django_rule_query/rules.js) and
+call `window.RuleQuery(root, schema, options)` with a container and a schema containing
+`fields` and `operators`. The [Django widget](django_rule_query/widgets.py) sets these up
+automatically for a form field.
+
+Pass saved rules as `options.value`, then call `editor.render()`. In `options.onChange`, read
+`editor.value` and write the updated rules to the form. Removing all rules returns `null`.
+"""
 
 from datetime import timedelta
 from decimal import Decimal, InvalidOperation
