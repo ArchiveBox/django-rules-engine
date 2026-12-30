@@ -1,6 +1,6 @@
-# django-rule-query
+# django-rules-engine
 
-[![Tests](https://github.com/ArchiveBox/django-rule-query/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ArchiveBox/django-rule-query/actions/workflows/tests.yml)
+[![Tests](https://github.com/ArchiveBox/django-rules-engine/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ArchiveBox/django-rules-engine/actions/workflows/tests.yml)
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
@@ -13,14 +13,14 @@
 1. **Install**
 
    ```sh
-   uv add git+https://github.com/ArchiveBox/django-rule-query.git
+   uv add git+https://github.com/ArchiveBox/django-rules-engine.git
    ```
 
 2. **`forms.py` · [model fields](tests/projects/models.py)**
 
    ```python
    from projects.models import Project
-   from django_rule_query import RuleQuery
+   from django_rules_engine import RuleQuery
 
    rules = RuleQuery(Project, fields=["language", "license"])
    ```
@@ -28,14 +28,14 @@
 3. **`settings.py` · visual editor**
 
    ```python
-   INSTALLED_APPS += ["django_rule_query"]
+   INSTALLED_APPS += ["django_rules_engine"]
    ```
 
 4. **`forms.py` · [form field](tests/urls.py)**
 
    ```python
    from django import forms
-   from django_rule_query.widgets import RuleQueryWidget
+   from django_rules_engine.widgets import RuleQueryWidget
 
 
    class SearchForm(forms.Form):
@@ -105,9 +105,9 @@ flowchart LR
 
 ### `window.RuleQuery`
 
-For a custom editor, load [rules.js](django_rule_query/static/django_rule_query/rules.js) and
+For a custom editor, load [rules.js](django_rules_engine/static/django_rules_engine/rules.js) and
 call `window.RuleQuery(root, schema, options)` with a container and a schema containing
-`fields` and `operators`. The [Django widget](django_rule_query/widgets.py) sets these up
+`fields` and `operators`. The [Django widget](django_rules_engine/widgets.py) sets these up
 automatically for a form field.
 
 Pass saved rules as `options.value`, then call `editor.render()`. In `options.onChange`, read
@@ -115,7 +115,7 @@ Pass saved rules as `options.value`, then call `editor.render()`. In `options.on
 
 ### `RuleQuery`
 
-[`from django_rule_query import RuleQuery`](django_rule_query/__init__.py#L166)
+[`from django_rules_engine import RuleQuery`](django_rules_engine/__init__.py#L166)
 
 Create a `RuleQuery` for a Django model and the field names users may filter on. It reads the model’s
 field types and choices to build the comparisons returned by `schema()`.
@@ -128,7 +128,7 @@ controls which records are visible and where to save the rules.
 
 ### `RuleQueryWidget`
 
-[`from django_rule_query.widgets import RuleQueryWidget`](django_rule_query/widgets.py#L11)
+[`from django_rules_engine.widgets import RuleQueryWidget`](django_rules_engine/widgets.py#L11)
 
 Attach this widget to a form’s JSON field and pass it the same [`RuleQuery`](#rulequery) used for validation.
 

@@ -42,7 +42,7 @@ xdotool windowfocus "$window"
 send 'uv run python manage.py shell -v 0'
 wait_for '>>>'
 send 'from projects.models import Project'
-send 'from django_rule_query import RuleQuery'
+send 'from django_rules_engine import RuleQuery'
 send 'rules = RuleQuery(Project, fields=["language", "license"])'
 send 'python = {"field": "language", "lookup": "exact", "value": "Python"}'
 send 'query = rules.compile(python)'

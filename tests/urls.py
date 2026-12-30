@@ -3,8 +3,8 @@ from django.shortcuts import render
 from django.urls import path
 from projects.models import Project
 
-from django_rule_query import RuleQuery
-from django_rule_query.widgets import RuleQueryWidget
+from django_rules_engine import RuleQuery
+from django_rules_engine.widgets import RuleQueryWidget
 
 rules = RuleQuery(Project, fields=["language", "license"])
 

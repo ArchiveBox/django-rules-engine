@@ -3,7 +3,7 @@ from django.contrib.auth.models import Group, Permission, User
 from django.core.exceptions import ValidationError
 from django.db.models import Q
 
-from django_rule_query import RuleQuery, model_fields
+from django_rules_engine import RuleQuery, model_fields
 
 
 @pytest.mark.django_db

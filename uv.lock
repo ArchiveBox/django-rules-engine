@@ -59,7 +59,7 @@ wheels = [
 ]
 
 [[package]]
-name = "django-rule-query"
+name = "django-rules-engine"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

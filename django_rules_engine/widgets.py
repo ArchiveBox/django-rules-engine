@@ -20,8 +20,8 @@ class RuleQueryWidget(forms.HiddenInput):
     is_hidden = False
 
     class Media:
-        css: ClassVar = {"all": ["django_rule_query/rules.css"]}
-        js: ClassVar = ["django_rule_query/rules.js"]
+        css: ClassVar = {"all": ["django_rules_engine/rules.css"]}
+        js: ClassVar = ["django_rules_engine/rules.js"]
 
     def __init__(self, rules, attrs=None):
         self.rules = rules

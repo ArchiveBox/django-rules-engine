@@ -1,5 +1,5 @@
 [project]
-name = "django-rule-query"
+name = "django-rules-engine"
 version = "0.1.0"
 description = "Compile typed rules into Django queryset predicates"
 readme = "README.md"
@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.urls]
-Source = "https://github.com/ArchiveBox/django-rule-query"
+Source = "https://github.com/ArchiveBox/django-rules-engine"
 
 [dependency-groups]
 dev = [
