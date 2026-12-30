@@ -98,3 +98,31 @@ flowchart LR
 ![The remaining Python projects and their license identifiers](docs/images/remaining.png)
 
 [Django Q objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects) · django-filter ([PyPI](https://pypi.org/project/django-filter/), [GitHub](https://github.com/carltongibson/django-filter))
+
+## API Reference
+
+[`RuleQuery`](#rulequery) · [`RuleQueryWidget`](#rulequerywidget)
+
+### `RuleQuery`
+
+[`from django_rule_query import RuleQuery`](django_rule_query/__init__.py#L157)
+
+Create a `RuleQuery` for a Django model and the field names users may filter on. It reads the model’s
+field types and choices to build the comparisons returned by `schema()`.
+
+When a form is submitted or a saved rule is reopened, call `compile(rules)` with a condition or
+group. It returns a Django `Q` object for `queryset.filter()` or raises `ValidationError`. Your app
+controls which records are visible and where to save the rules.
+
+`RuleQuery(model, fields)`
+
+### `RuleQueryWidget`
+
+[`from django_rule_query.widgets import RuleQueryWidget`](django_rule_query/widgets.py#L11)
+
+Attach this widget to a form’s JSON field and pass it the same [`RuleQuery`](#rulequery) used for validation.
+
+Django renders the editor using the allowed fields. As users change filters, the browser updates a
+hidden input with the rules. Include `{{ form.media }}` to load the editor.
+
+`RuleQueryWidget(rules, attrs=None)`

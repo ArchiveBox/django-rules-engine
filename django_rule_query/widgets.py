@@ -9,7 +9,11 @@ from . import OPERATORS
 
 
 class RuleQueryWidget(forms.HiddenInput):
-    """Edit a JSONField with the same fields and comparisons the query accepts."""
+    """Attach this widget to a form’s JSON field and pass it the same `RuleQuery` used for validation.
+
+    Django renders the editor using the allowed fields. As users change filters, the browser updates a
+    hidden input with the rules. Include `{{ form.media }}` to load the editor.
+    """
 
     # Django renders hidden fields at the end of the form. Keep the visible
     # editor and validation errors in their normal field order.
