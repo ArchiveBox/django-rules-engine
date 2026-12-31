@@ -6,9 +6,9 @@
 
 🔎 Let people combine filters in a Django form and save them for later. Choose searchable fields on your model. The editor offers comparisons for each field type, and `RuleQuery` validates the rules before filtering records.
 
-![Nested filters for programming language and license](docs/images/rules.png)
+![Nested filters for programming language and license](https://raw.githubusercontent.com/ArchiveBox/django-rules-engine/main/docs/images/rules.png)
 
-![The Django shell filters projects by programming language](docs/images/python.png)
+![The Django shell filters projects by programming language](https://raw.githubusercontent.com/ArchiveBox/django-rules-engine/main/docs/images/python.png)
 
 1. **Install**
 
@@ -16,7 +16,7 @@
    uv add git+https://github.com/ArchiveBox/django-rules-engine.git
    ```
 
-2. **`forms.py` · [model fields](tests/projects/models.py)**
+2. **`forms.py` · [model fields](https://github.com/ArchiveBox/django-rules-engine/blob/main/tests/projects/models.py)**
 
    ```python
    from projects.models import Project
@@ -31,7 +31,7 @@
    INSTALLED_APPS += ["django_rules_engine"]
    ```
 
-4. **`forms.py` · [form field](tests/urls.py)**
+4. **`forms.py` · [form field](https://github.com/ArchiveBox/django-rules-engine/blob/main/tests/urls.py)**
 
    ```python
    from django import forms
@@ -67,7 +67,7 @@
        matches = Project.objects.filter(form.cleaned_data["filters"])
    ```
 
-<img src="docs/images/mobile.png" width="340" alt="Negated group of license filters on a phone">
+<img src="https://raw.githubusercontent.com/ArchiveBox/django-rules-engine/main/docs/images/mobile.png" width="340" alt="Negated group of license filters on a phone">
 
 7. **`views.py` · apply saved rules directly**
 
@@ -91,11 +91,11 @@ flowchart LR
 - For private records, apply the filter to a queryset restricted to the current user.
 - `rules.schema()` lists the available fields, types, choices, units and comparisons.
 
-![FastAPI and Requests match the language and license rules](docs/images/licenses.png)
+![FastAPI and Requests match the language and license rules](https://raw.githubusercontent.com/ArchiveBox/django-rules-engine/main/docs/images/licenses.png)
 
 `AND` requires both conditions, `OR` accepts either, and `NOT` reverses a condition or group. Rules can contain up to 100 conditions and groups in total, with up to eight nested groups.
 
-![The remaining Python projects and their license identifiers](docs/images/remaining.png)
+![The remaining Python projects and their license identifiers](https://raw.githubusercontent.com/ArchiveBox/django-rules-engine/main/docs/images/remaining.png)
 
 [Django Q objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects) · django-filter ([PyPI](https://pypi.org/project/django-filter/), [GitHub](https://github.com/carltongibson/django-filter))
 
@@ -105,9 +105,9 @@ flowchart LR
 
 ### `window.RuleQuery`
 
-For a custom editor, load [rules.js](django_rules_engine/static/django_rules_engine/rules.js) and
+For a custom editor, load [rules.js](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/static/django_rules_engine/rules.js) and
 call `window.RuleQuery(root, schema, options)` with a container and a schema containing
-`fields` and `operators`. The [Django widget](django_rules_engine/widgets.py) sets these up
+`fields` and `operators`. The [Django widget](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/widgets.py) sets these up
 automatically for a form field.
 
 Pass saved rules as `options.value`, then call `editor.render()`. In `options.onChange`, read
@@ -115,7 +115,7 @@ Pass saved rules as `options.value`, then call `editor.render()`. In `options.on
 
 ### `RuleQuery`
 
-[`from django_rules_engine import RuleQuery`](django_rules_engine/__init__.py#L166)
+[`from django_rules_engine import RuleQuery`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L166)
 
 Create a `RuleQuery` for a Django model and the field names users may filter on. It reads the model’s
 field types and choices to build the comparisons returned by `schema()`.
@@ -128,7 +128,7 @@ controls which records are visible and where to save the rules.
 
 ### `RuleQueryWidget`
 
-[`from django_rules_engine.widgets import RuleQueryWidget`](django_rules_engine/widgets.py#L11)
+[`from django_rules_engine.widgets import RuleQueryWidget`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/widgets.py#L11)
 
 Attach this widget to a form’s JSON field and pass it the same [`RuleQuery`](#rulequery) used for validation.
 
