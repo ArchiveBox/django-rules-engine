@@ -42,6 +42,7 @@ Use [`RuleQueryWidget`](#rulequerywidget) for a Django form, [`window.RuleQuery`
    from django import forms
    from django_rules_engine.widgets import RuleQueryWidget
 
+
    class SearchForm(forms.Form):
        filters = forms.JSONField(widget=RuleQueryWidget(rules), required=False)
 
