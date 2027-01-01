@@ -1,0 +1,24 @@
+README.md
+  s_f7f091a1158b0b::t_2c305eec69e753 117,129-142,145,148,150-151,155-167
+.github/workflows/tests.yml
+  s_f7f091a1158b0b::t_db210a54f5d8e5 13-19
+django_rules_engine/__init__.py
+  s_f7f091a1158b0b::t_09d3e8a75e2c8b 46-48,181,187-189
+  s_f7f091a1158b0b::t_f01a8c257d784f 171-172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ec897963781574bb876fc14c29be2a9c08bd4f11",
+  "prompts": {},
+  "sessions": {
+    "s_f7f091a1158b0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cfe8-e04a-7a70-9c00-d88fe4c07914",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
