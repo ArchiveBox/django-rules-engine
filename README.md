@@ -130,19 +130,28 @@ Pass saved rules as `options.value`, then call `editor.render()`. In `options.on
 
 [`from django_rules_engine import model_fields`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L43)
 
-Use explicit field names to control what users can search. With `names="__all__"`, `related_apps`
-and `max_depth` control which related models to explore.
-
 ```text
-model_fields(
+def model_fields(
     model, names, *, exclude=(), related_apps=(), related_fields=None,
     max_depth=0,
-)
+): ...
 ```
+
+Use explicit field names to control what users can search. With `names="__all__"`, `related_apps`
+and `max_depth` control which related models to explore.
 
 ### `RuleQuery`
 
 [`from django_rules_engine import RuleQuery`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L167)
+
+```text
+class RuleQuery:
+    def __init__(self, model, fields): ...
+    def schema(self): ...
+    def compile(self, rules, **context): ...
+    def compile_node(self, node, build, depth, **context): ...
+    def compile_field(self, name, lookup, value): ...
+```
 
 Create a `RuleQuery` for a Django model and the field names users may filter on. It reads the model’s
 field types and choices to build the comparisons returned by [`schema()`](#rulequeryschema).
@@ -150,28 +159,26 @@ field types and choices to build the comparisons returned by [`schema()`](#ruleq
 Save the filter conditions so the same report can run against current data. Call `compile(rules)` each time
 the report opens. Apply the result to records the reader can access. Invalid rules raise `ValidationError`.
 
-`RuleQuery(model, fields)`
-
 #### `RuleQuery.schema`
 
 List each allowed field with its label, type, comparisons, choices and units for a filter editor.
-
-`schema()`
 
 #### `RuleQuery.compile`
 
 Each rule contains `field`, `lookup` and `value`. Invalid rules raise `ValidationError`. A query can
 contain up to 100 conditions and groups in total, nested at most eight levels deep.
 
-`compile(rules, **context)`
-
 ### `RuleQueryWidget`
 
 [`from django_rules_engine.widgets import RuleQueryWidget`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/widgets.py#L11)
+
+```text
+class RuleQueryWidget(forms.HiddenInput):
+    def __init__(self, rules, attrs=None): ...
+    def render(self, name, value, attrs=None, renderer=None): ...
+```
 
 Attach this widget to a form’s JSON field and pass it the same [`RuleQuery`](#rulequery) used for validation.
 
 Django renders the editor using the allowed fields. As users change filters, the browser updates a
 hidden input with the rules. Include `{{ form.media }}` to load the editor.
-
-`RuleQueryWidget(rules, attrs=None)`
