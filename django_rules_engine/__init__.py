@@ -122,7 +122,7 @@ def field_spec(model, name, field):
 
 
 def clean_field_value(field, spec, lookup, value):
-    # Validate a comparison value against the model field and its schema. Return the Django lookup and converted value.
+    """Validate a comparison value against the model field and its schema. Return the Django lookup and converted value."""
     if lookup in {"isnull", "present"}:
         value, lookup = lookup == "isnull", "isnull"
     elif lookup == "past_days":

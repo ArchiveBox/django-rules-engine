@@ -114,7 +114,7 @@ matches = Project.objects.filter(rules.compile(selection))
 
 ## API Reference
 
-[`window.RuleQuery`](#windowrulequery) · [`model_fields`](#model_fields) · [`RuleQuery`](#rulequery) · [`RuleQueryWidget`](#rulequerywidget)
+[`window.RuleQuery`](#windowrulequery) · [`model_fields`](#model_fields) · [`field_spec`](#field_spec) · [`clean_field_value`](#clean_field_value) · [`RuleQuery`](#rulequery) · [`RuleQueryWidget`](#rulequerywidget)
 
 ### `window.RuleQuery`
 
@@ -130,26 +130,45 @@ Pass saved rules as `options.value`, then call `editor.render()`. In `options.on
 
 [`from django_rules_engine import model_fields`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L43)
 
-```text
-def model_fields(
-    model, names, *, exclude=(), related_apps=(), related_fields=None,
-    max_depth=0,
-): ...
+```python
+def model_fields(model, names, *, exclude=(), related_apps=(), related_fields=None, max_depth=0): ...
 ```
 
 Use explicit field names to control what users can search. With `names="__all__"`, `related_apps`
 and `max_depth` control which related models to explore.
 
+### `field_spec`
+
+[`from django_rules_engine import field_spec`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L87)
+
+```python
+def field_spec(model, name, field): ...
+```
+
+### `clean_field_value`
+
+[`from django_rules_engine import clean_field_value`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L124)
+
+```python
+def clean_field_value(field, spec, lookup, value): ...
+```
+
+Validate a comparison value against the model field and its schema. Return the Django lookup and converted value.
+
 ### `RuleQuery`
 
 [`from django_rules_engine import RuleQuery`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L167)
 
-```text
+```python
 class RuleQuery:
     def __init__(self, model, fields): ...
+
     def schema(self): ...
+
     def compile(self, rules, **context): ...
+
     def compile_node(self, node, build, depth, **context): ...
+
     def compile_field(self, name, lookup, value): ...
 ```
 
@@ -161,9 +180,17 @@ the report opens. Apply the result to records the reader can access. Invalid rul
 
 #### `RuleQuery.schema`
 
+```python
+def schema(self): ...
+```
+
 List each allowed field with its label, type, comparisons, choices and units for a filter editor.
 
 #### `RuleQuery.compile`
+
+```python
+def compile(self, rules, **context): ...
+```
 
 Each rule contains `field`, `lookup` and `value`. Invalid rules raise `ValidationError`. A query can
 contain up to 100 conditions and groups in total, nested at most eight levels deep.
@@ -172,9 +199,10 @@ contain up to 100 conditions and groups in total, nested at most eight levels de
 
 [`from django_rules_engine.widgets import RuleQueryWidget`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/widgets.py#L11)
 
-```text
+```python
 class RuleQueryWidget(forms.HiddenInput):
     def __init__(self, rules, attrs=None): ...
+
     def render(self, name, value, attrs=None, renderer=None): ...
 ```
 
