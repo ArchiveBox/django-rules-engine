@@ -133,7 +133,7 @@ Pass saved rules as `options.value`, then call `editor.render()`. In `options.on
 Use explicit field names to control what users can search. With `names="__all__"`, `related_apps`
 and `max_depth` control which related models to explore.
 
-```python
+```text
 model_fields(
     model, names, *, exclude=(), related_apps=(), related_fields=None,
     max_depth=0,
