@@ -43,8 +43,9 @@ UNITS = {"B": 1, "KB": 1000, "MB": 1000**2, "GB": 1000**3, "TB": 1000**4, "KiB":
 def model_fields(model, names, *, exclude=(), related_apps=(), related_fields=None, max_depth=0):
     # Map allowed field paths to Django fields and a flag indicating whether the path can match multiple related records.
 
-    # Use explicit field names to control what users can search. With `names="__all__"`, `related_apps`
-    # and `max_depth` control which related models to explore.
+    """Use explicit field names to control what users can search. With `names="__all__"`, `related_apps`
+    and `max_depth` control which related models to explore.
+    """
     root = model
     discover = names == "__all__"
 
@@ -167,9 +168,8 @@ class RuleQuery:
     """Create a `RuleQuery` for a Django model and the field names users may filter on. It reads the model’s
     field types and choices to build the comparisons returned by `schema()`.
 
-    When a form is submitted or a saved rule is reopened, call `compile(rules)` with a condition or
-    group. It returns a Django `Q` object for `queryset.filter()` or raises `ValidationError`. Your app
-    controls which records are visible and where to save the rules.
+    Save the filter conditions so the same report can run against current data. Call `compile(rules)` each time
+    the report opens. Apply the result to records the reader can access. Invalid rules raise `ValidationError`.
     """
 
     def __init__(self, model, fields):
@@ -178,14 +178,15 @@ class RuleQuery:
         self.specs = {spec["name"]: spec for spec in self.schema()}
 
     def schema(self):
-        # List each allowed field with its label, type, comparisons, choices and units for a filter editor.
+        """List each allowed field with its label, type, comparisons, choices and units for a filter editor."""
         return [field_spec(self.model, name, field) for name, (field, _) in self.fields.items()]
 
     def compile(self, rules, **context):
         # Turn a rule or an `AND`, `OR` or `NOT` group into a Django `Q` condition for `queryset.filter()`.
 
-        # Each rule contains `field`, `lookup` and `value`. Invalid rules raise `ValidationError`. A query can
-        # contain up to 100 conditions and groups in total, nested at most eight levels deep.
+        """Each rule contains `field`, `lookup` and `value`. Invalid rules raise `ValidationError`. A query can
+        contain up to 100 conditions and groups in total, nested at most eight levels deep.
+        """
         count = 0
 
         def build(node, depth=0):

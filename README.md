@@ -114,7 +114,7 @@ matches = Project.objects.filter(rules.compile(selection))
 
 ## API Reference
 
-[`window.RuleQuery`](#windowrulequery) · [`RuleQuery`](#rulequery) · [`RuleQueryWidget`](#rulequerywidget)
+[`window.RuleQuery`](#windowrulequery) · [`model_fields`](#model_fields) · [`RuleQuery`](#rulequery) · [`RuleQueryWidget`](#rulequerywidget)
 
 ### `window.RuleQuery`
 
@@ -126,16 +126,44 @@ automatically for a form field.
 Pass saved rules as `options.value`, then call `editor.render()`. In `options.onChange`, read
 `editor.value` and write the updated rules to the form. Removing all rules returns `null`.
 
+### `model_fields`
+
+[`from django_rules_engine import model_fields`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L43)
+
+Use explicit field names to control what users can search. With `names="__all__"`, `related_apps`
+and `max_depth` control which related models to explore.
+
+```python
+model_fields(
+    model, names, *, exclude=(), related_apps=(), related_fields=None,
+    max_depth=0,
+)
+```
+
 ### `RuleQuery`
 
-[`from django_rules_engine import RuleQuery`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L166)
+[`from django_rules_engine import RuleQuery`](https://github.com/ArchiveBox/django-rules-engine/blob/main/django_rules_engine/__init__.py#L167)
 
 Create a `RuleQuery` for a Django model and the field names users may filter on. It reads the model’s
-field types and choices to build the comparisons returned by `schema()`.
+field types and choices to build the comparisons returned by [`schema()`](#rulequeryschema).
 
-Save the filter conditions so the same report can run against current data. Call `compile(rules)` each time the report opens. Apply the result to records the reader can access. Invalid rules raise `ValidationError`.
+Save the filter conditions so the same report can run against current data. Call `compile(rules)` each time
+the report opens. Apply the result to records the reader can access. Invalid rules raise `ValidationError`.
 
 `RuleQuery(model, fields)`
+
+#### `RuleQuery.schema`
+
+List each allowed field with its label, type, comparisons, choices and units for a filter editor.
+
+`schema()`
+
+#### `RuleQuery.compile`
+
+Each rule contains `field`, `lookup` and `value`. Invalid rules raise `ValidationError`. A query can
+contain up to 100 conditions and groups in total, nested at most eight levels deep.
+
+`compile(rules, **context)`
 
 ### `RuleQueryWidget`
 
