@@ -4,12 +4,12 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-🔎 **Let people build filters with menus and save them for later.** A rule compares a field to a value. Group rules to ask for Python projects licensed under either MIT or Apache-2.0, or exclude the entire license group with one click.
+🔎 **Build and save search filters with a visual editor in Django.**
 
-- **Pick comparisons by field type.** Match text, choose from a list, check a date range, compare numbers or look for a key in JSON.
-- **Reuse a filter.** Keep the editor’s JSON in your app and apply it to current records whenever someone reopens a report.
-- **Search related records.** An invoice can match two different line items and still appear once.
-- **Choose what people can filter.** Your Django model supplies field types and choices. The server validates each rule against the fields you expose.
+- Combine conditions with **AND**, **OR** and **NOT**.
+- Filter by text, numbers, dates or a list of choices.
+- Keep searches current with date ranges relative to today.
+- Search related records and remove duplicate matches.
 
 ![Nested filters for programming language and license](https://raw.githubusercontent.com/ArchiveBox/django-rules-engine/main/docs/images/rules.png)
 
@@ -89,7 +89,7 @@ Use [`RuleQueryWidget`](#rulequerywidget) for a Django form, [`window.RuleQuery`
 
 ![Filtering by language selects Django, FastAPI, Flask and Requests](https://raw.githubusercontent.com/ArchiveBox/django-rules-engine/main/docs/images/python.png)
 
-- **`AND`** requires both conditions. **`OR`** accepts either license.
+- **`AND`** requires all conditions. **`OR`** requires at least one.
 
 ```python
 mit = {"field": "license", "lookup": "exact", "value": "MIT"}
@@ -101,13 +101,13 @@ matches = Project.objects.filter(rules.compile(selection))
 
 ![FastAPI and Requests match the language and license rules](https://raw.githubusercontent.com/ArchiveBox/django-rules-engine/main/docs/images/licenses.png)
 
-- **`NOT`** reverses the whole group. Keep the Python rule and exclude projects matching either license.
+- **`NOT`** excludes matches for the entire group.
 
 ![Django and Flask remain after excluding MIT and Apache-2.0](https://raw.githubusercontent.com/ArchiveBox/django-rules-engine/main/docs/images/remaining.png)
 
-- **Relative dates** · A `past_days` rule on an invoice date recalculates the cutoff each time the filter runs.
+- **Relative dates** · `past_days` counts back from the day the filter runs.
 - **File sizes** · Numeric fields ending in `_size` or mentioning bytes in their help text accept units such as MB and GiB.
-- **Related fields** · Expose a path such as `items__product__name` to filter invoices by product. Two conditions can each match a different item on the same invoice.
+- **Related fields** · `items__product__name` filters invoices by product name.
 - **Access** · Apply the compiled condition to a queryset of records the current user can see.
 
 [Django Q objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects) · django-filter ([PyPI](https://pypi.org/project/django-filter/), [GitHub](https://github.com/carltongibson/django-filter)) · [ArchiveBox query filters](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/search/advanced.py)
@@ -133,9 +133,7 @@ Pass saved rules as `options.value`, then call `editor.render()`. In `options.on
 Create a `RuleQuery` for a Django model and the field names users may filter on. It reads the model’s
 field types and choices to build the comparisons returned by `schema()`.
 
-When a form is submitted or a saved rule is reopened, call `compile(rules)` with a condition or
-group. It returns a Django `Q` object for `queryset.filter()` or raises `ValidationError`. Your app
-controls which records are visible and where to save the JSON. Save the original rule or group and call `compile()` each time you use it.
+Save the filter conditions so the same report can run against current data. Call `compile(rules)` each time the report opens. Apply the result to records the reader can access. Invalid rules raise `ValidationError`.
 
 `RuleQuery(model, fields)`
 
